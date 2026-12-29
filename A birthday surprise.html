@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A birthday surprise</title>
+<meta name="claude:search" content="A birthday greeting page. Open a sealed envelope, blow out a candle, then read a letter page by page while hearts float. A romantic red digital birthday card.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 30%,#b0102f,#3d0412 75%) fixed #3d0412;color:#ffe9ec;font-family:Lora,Georgia,serif;display:grid;place-items:center;text-align:center;overflow-x:hidden}
+main{padding:32px 20px;width:100%;max-width:30rem}
+h1{font-family:'Dancing Script',cursive;font-size:2.6rem;line-height:1.15;margin:0 0 20px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible{outline:3px solid #ffd27a;outline-offset:6px}
+[hidden]{display:none!important}
+.env{position:relative;display:block;margin:32px auto;width:240px;height:160px;background:#ffd9df;border-radius:6px;animation:beat 1.6s infinite}
+.env:before{content:"";position:absolute;inset:0 0 50% 0;background:#ff9fb0;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env span{position:absolute;left:92px;top:52px;width:56px;height:56px;border-radius:50%;background:#c4002f;font-size:30px;line-height:56px;color:#fff}
+@keyframes beat{15%{transform:scale(1.05)}30%{transform:scale(1)}}
+.candle{display:block;margin:30px auto;width:120px;height:170px;position:relative}
+.candle i{position:absolute;left:50px;display:block}
+.stick{bottom:0;width:20px;height:110px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 8px,#ff5774 8px 16px)}
+.flame{bottom:114px;width:20px;height:40px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#ffd27a;box-shadow:0 0 30px 12px #ff9d3b;animation:flick .25s infinite alternate}
+@keyframes flick{to{transform:scale(.9,1.08) rotate(3deg)}}
+.out{opacity:0;animation:none;transition:opacity .5s}
+.paper{background:#fff4f1;color:#4a0b18;border-radius:8px;padding:24px 20px;text-align:left;line-height:1.7;box-shadow:0 14px 40px #0007}
+.paper p{margin:0}
+.next{margin-top:20px;background:#ff3b5f;color:#fff;border-radius:99px;padding:12px 28px}
+.heart{position:fixed;bottom:-30px;color:#ff6b85;pointer-events:none;animation:up 3.5s ease-in forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="a"><h1>A letter for you, Red</h1><button class="env" id="env" aria-label="Open the envelope"><span>♥</span></button><p>Tap the seal to open it.</p></section>
+<section id="b" hidden><h1>First, make a wish</h1><button class="candle" id="candle" aria-label="Blow out the candle"><i class="stick"></i><i class="flame" id="flame"></i></button><p>Close your eyes, then tap the flame.</p></section>
+<section id="c" hidden><h1>Happiest birthday, Rizalyn (Red)</h1><div class="paper" aria-live="polite">
+<p>I don’t know where to begin but I just want to say thank you for existing. It’s another year had passed and another year to celebrate the very best day of the universe had witness the existence of Rizalyn, I might be exaggerating when I said that but the point is I am one of those people who are thankful and grateful of your presence, without you I would haven’t known that loving someone means understanding them and accepting their flaws even though it would alter what you believe in.</p>
+<p>I’m really thankful that I meet you, you made me realize how love should be. I learned how to control myself, I learned how to communicate even though I know I’m miles away but I’m heading towards it—to be the man that you can lean on when you have nowhere to hold on to.</p>
+<p>Stay positive and focus on your goals, cheer up and always look up whenever you feel empty because the world is wider than where you are standing on. Enjoy your day ahead and remember from this day on—you are not alone. You have me celebrating your next birthday to come.</p>
+<p>Happiest birthday to you my dearest, Rizalyn(Red)</p>
+</div><button class="next" id="next">Keep reading</button><p>Tap anywhere for more love.</p></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),ps=[...document.querySelectorAll('.paper p')];
+let k=0;
+const show=()=>ps.forEach((p,i)=>p.hidden=i!==k);show();
+function hearts(n){if(document.querySelectorAll('.heart').length>80)return;for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*28+'px';h.style.animationDelay=Math.random()+'s';document.body.append(h);setTimeout(()=>h.remove(),4800)}}
+$('env').onclick=()=>{$('a').hidden=true;$('b').hidden=false};
+$('candle').onclick=()=>{$('candle').disabled=true;$('flame').classList.add('out');hearts(30);setTimeout(()=>{$('b').hidden=true;$('c').hidden=false},1500)};
+$('next').onclick=()=>{k=(k+1)%ps.length;show();$('next').textContent=k===ps.length-1?'Read it again':'Keep reading';if(k===ps.length-1)hearts(40)};
+document.addEventListener('click',()=>hearts(5));
+</script>
+</body>
+</html>
